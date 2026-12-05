@@ -1,4 +1,5 @@
 # Run from the project folder. Writes a new snapshot so the original is preserved.
+if (file.exists("data/pilbara.rds")) stop("Archive the existing data/pilbara.rds before refreshing.")
 library(ausplotsR)
 meta <- get_ausplots(site_info=TRUE, veg.vouchers=FALSE, veg.PI=FALSE)
 wa <- subset(meta$site.info, state=="WA")
@@ -14,4 +15,4 @@ snapshot <- list(
   citation=pil$citation
 )
 dir.create("data", showWarnings=FALSE)
-saveRDS(snapshot, file.path("data",paste0("pilbara-",Sys.Date(),".rds")),compress="xz")
+saveRDS(snapshot, "data/pilbara.rds",compress="xz")

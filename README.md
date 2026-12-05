@@ -1,6 +1,11 @@
-# Pilbara vegetation plots
-Open index.html to read the completed report offline. Open Pilbara.Rmd in RStudio and select Knit to reproduce it. Keep data/pilbara.rds beside the report in the data directory. Rendering uses R, knitr, rmarkdown and Pandoc (bundled with RStudio). Analysis and figures use base R. The original dataset access date is 20 November 2026.
+# Plant richness and foliage cover in the Pilbara
 
-The tables directory contains the selected plot records, visit audit and species cover rankings. The report compares absolute latest and latest eligible surveys using identical taxonomic and cover rules. Ranked means include all selected plots. Species-level richness includes recognised phrase names and pools varieties and subspecies.
+I compared 35 Western Australian monitoring plots using TERN voucher and point-intercept records. Some recent visits lacked usable species names. I compared two selection rules to see how including earlier surveys changed the richness and cover summaries.
 
-download.R optionally fetches a new timestamped snapshot using ausplotsR and requires internet access. To analyse it, update the readRDS path and the access date in the report and render again. The frozen extract contains the required fields from the saved project data. No saved R session is required.
+[Read the report](https://acaitx00-coder.github.io/Plant-species-richness-Pilbara/)
+
+**Reproduce the published figures.** Run `rmarkdown::render("Pilbara.Rmd", output_file="index.html")` in R from the repository root. The report reads the archived CSVs in `tables/`. These tables preserve the observations used in the report, aggregated by visit and species. The original November 2026 raw RDS is unavailable here.
+
+**Refresh from TERN.** With ausplotsR installed, run `source("download.R")` to save current records in `data/pilbara.rds`, then `source("prepare_tables.R")` to produce new tables under `refresh/tables/`. Set `Sys.setenv(PILBARA_TABLES="refresh/tables")` and render to `refresh.html` to review the new survey coverage. Use `Sys.unsetenv("PILBARA_TABLES")` to return to the archived tables.
+
+[TERN AusPlots data access](https://github.com/ternaustralia/ausplotsR)
