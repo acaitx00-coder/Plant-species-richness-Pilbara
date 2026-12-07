@@ -1,6 +1,6 @@
 # Plant richness and foliage cover in the Pilbara
 
-I compared 35 Western Australian monitoring plots using TERN voucher and point-intercept records. Some recent visits lacked usable species names. I compared two selection rules to see how including earlier surveys changed the richness and cover summaries.
+I compared 35 Western Australian monitoring plot using TERN voucher and point-intercept records. Some recent visits lacked usable species names. I compared two selection rules to see how including earlier surveys changed the richness and cover summaries.
 
 [Read the report](https://acaitx00-coder.github.io/Plant-species-richness-Pilbara/)
 
